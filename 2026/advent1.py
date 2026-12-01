@@ -1,13 +1,16 @@
 from collections import defaultdict
+import math
 
 parse_line = int
 
-def f1(lst):
+def freq_mult(lst, **options):
     freqs = defaultdict(int)
     for item in lst:
         freqs[item] += 1
-    most_common = sorted(freqs, key=freqs.get, reverse=True)[:3]
-    return most_common[0] * most_common[1] * most_common[2]
+    return math.prod(sorted(freqs, key=freqs.get, **options)[:3])
 
-def f2(d):
-    pass
+def f1(lst):
+    return freq_mult(lst, reverse=True)
+
+def f2(lst):
+    return freq_mult(lst)
