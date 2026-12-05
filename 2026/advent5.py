@@ -34,7 +34,7 @@ def f1(lst):
     return sum(graph)
 
 
-def f1(lst):
+def f2(lst):
     graph = {0: 0}
     for i in range(10000):
         length = len(graph)
